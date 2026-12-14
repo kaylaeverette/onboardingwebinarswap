@@ -336,7 +336,7 @@
 
   const start = new Date(2026, 11, 16);  // Dec 16 2026 (month is 0-indexed)
   const end   = new Date(2027, 11, 31); // Dec 31 2027
-  const wednesdays = getWednesdays(start, end);
+  const wednesdays = getWednesdays(start, end).filter(d => !(d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 23)); // Dec 23, 2026 removed
 
   function formatDate(d) {
     return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
